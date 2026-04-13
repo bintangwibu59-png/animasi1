@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NebolusStudio Pro - Professional 3D Animation Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- TOP BAR - PROFESSIONAL -->
+        <div class="top-bar">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">NEBOLUS STUDIO PRO</span>
+                <span class="logo-version">v3.0 - Reseller Edition</span>
+            </div>
+            <div class="menu">
+                <button class="menu-btn" data-menu="file">FILE ▼</button>
+                <button class="menu-btn" data-menu="edit">EDIT ▼</button>
+                <button class="menu-btn" data-menu="object">OBJECT ▼</button>
+                <button class="menu-btn" data-menu="animation">ANIMATION ▼</button>
+                <button class="menu-btn" data-menu="render">RENDER ▼</button>
+                <button class="menu-btn" data-menu="view">VIEW ▼</button>
+                <button class="menu-btn" data-menu="help">HELP</button>
+            </div>
+            <div class="scene-info">
+                <span id="fps-counter" class="stat">60 FPS</span>
+                <span id="object-count" class="stat">Objects: 0</span>
+                <span id="tri-count" class="stat">Tris: 0</span>
+                <span id="vram" class="stat">VRAM: 0 MB</span>
+            </div>
+            <div class="workspace-tabs">
+                <button class="workspace-btn active">Layout</button>
+                <button class="workspace-btn">Modeling</button>
+                <button class="workspace-btn">Animation</button>
+                <button class="workspace-btn">Rendering</button>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- LEFT SIDEBAR - TOOLS & ASSETS -->
+            <div class="sidebar left">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="tools">🛠 Tools</button>
+                    <button class="tab-btn" data-tab="assets">📦 Assets</button>
+                    <button class="tab-btn" data-tab="outliner">📋 Outliner</button>
+                </div>
+
+                <!-- TOOLS TAB -->
+                <div class="tab-content active" id="tools-tab">
+                    <div class="section-title">TRANSFORM TOOLS</div>
+                    <div class="tool-group">
+                        <button class="tool-btn active" data-tool="select"><span>🖱️</span> Select (Q)</button>
+                        <button class="tool-btn" data-tool="move"><span>✋</span> Move (W)</button>
+                        <button class="tool-btn" data-tool="rotate"><span>🔄</span> Rotate (E)</button>
+                        <button class="tool-btn" data-tool="scale"><span>📏</span> Scale (R)</button>
+                    </div>
+
+                    <div class="section-title">CREATE PRIMITIVE</div>
+                    <div class="create-group">
+                        <button class="create-btn" data-shape="cube">■ Cube</button>
+                        <button class="create-btn" data-shape="sphere">● Sphere</button>
+                        <button class="create-btn" data-shape="cylinder">▮ Cylinder</button>
+                        <button class="create-btn" data-shape="cone">▲ Cone</button>
+                        <button class="create-btn" data-shape="torus">◯ Torus</button>
+                        <button class="create-btn" data-shape="plane">▯ Plane</button>
+                        <button class="create-btn" data-shape="icosphere">⬟ Icosphere</button>
+                        <button class="create-btn" data-shape="torusKnot">⨀ Torus Knot</button>
+                    </div>
+
+                    <div class="section-title">TRANSFORM</div>
+                    <div class="transform-group">
+                        <div class="transform-row">
+                            <label>X:</label>
+                            <input type="number" id="pos-x" step="0.01" value="0">
+                            <label>Y:</label>
+                            <input type="number" id="pos-y" step="0.01" value="0">
+                            <label>Z:</label>
+                            <input type="number" id="pos-z" step="0.01" value="0">
+                        </div>
+                        <div class="transform-row">
+                            <label>RX:</label>
+                            <input type="number" id="rot-x" step="1" value="0">
+                            <label>RY:</label>
+                            <input type="number" id="rot-y" step="1" value="0">
+                            <label>RZ:</label>
+                            <input type="number" id="rot-z" step="1" value="0">
+                        </div>
+                        <div class="transform-row">
+                            <label>SX:</label>
+                            <input type="number" id="scale-x" step="0.01" value="1">
+                            <label>SY:</label>
+                            <input type="number" id="scale-y" step="0.01" value="1">
+                            <label>SZ:</label>
+                            <input type="number" id="scale-z" step="0.01" value="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASSETS TAB -->
+                <div class="tab-content" id="assets-tab">
+                    <div class="section-title">CHARACTERS</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="human_male">👨 Male</div>
+                        <div class="asset-item" data-asset="human_female">👩 Female</div>
+                        <div class="asset-item" data-asset="human_child">🧒 Child</div>
+                        <div class="asset-item" data-asset="robot">🤖 Robot</div>
+                        <div class="asset-item" data-asset="alien">👽 Alien</div>
+                    </div>
+
+                    <div class="section-title">VEHICLES</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="car_sport">🏎 Sports Car</div>
+                        <div class="asset-item" data-asset="car_suv">🚙 SUV</div>
+                        <div class="asset-item" data-asset="truck">🚛 Truck</div>
+                        <div class="asset-item" data-asset="motorcycle">🏍 Motorcycle</div>
+                        <div class="asset-item" data-asset="airplane">✈ Airplane</div>
+                        <div class="asset-item" data-asset="helicopter">🚁 Helicopter</div>
+                        <div class="asset-item" data-asset="boat">⛵ Boat</div>
+                    </div>
+
+                    <div class="section-title">NATURE</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="tree_oak">🌳 Oak Tree</div>
+                        <div class="asset-item" data-asset="tree_palm">🌴 Palm Tree</div>
+                        <div class="asset-item" data-asset="bush">🌿 Bush</div>
+                        <div class="asset-item" data-asset="flower">🌻 Flower</div>
+                        <div class="asset-item" data-asset="grass">🍃 Grass</div>
+                        <div class="asset-item" data-asset="rock">🪨 Rock</div>
+                        <div class="asset-item" data-asset="mountain">🗻 Mountain</div>
+                    </div>
+
+                    <div class="section-title">BUILDINGS</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="house">🏠 House</div>
+                        <div class="asset-item" data-asset="skyscraper">🏢 Skyscraper</div>
+                        <div class="asset-item" data-asset="tower">🗼 Tower</div>
+                        <div class="asset-item" data-asset="castle">🏰 Castle</div>
+                        <div class="asset-item" data-asset="bridge">🌉 Bridge</div>
+                    </div>
+
+                    <div class="section-title">PROPS</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="chair">🪑 Chair</div>
+                        <div class="asset-item" data-asset="table">🪜 Table</div>
+                        <div class="asset-item" data-asset="lamp">💡 Lamp</div>
+                        <div class="asset-item" data-asset="computer">💻 Computer</div>
+                        <div class="asset-item" data-asset="weapon_sword">⚔ Sword</div>
+                        <div class="asset-item" data-asset="weapon_gun">🔫 Gun</div>
+                        <div class="asset-item" data-asset="ball">⚽ Ball</div>
+                    </div>
+
+                    <div class="section-title">ANIMALS</div>
+                    <div class="asset-grid">
+                        <div class="asset-item" data-asset="dog">🐕 Dog</div>
+                        <div class="asset-item" data-asset="cat">🐈 Cat</div>
+                        <div class="asset-item" data-asset="bird">🐦 Bird</div>
+                        <div class="asset-item" data-asset="horse">🐎 Horse</div>
+                        <div class="asset-item" data-asset="fish">🐟 Fish</div>
+                    </div>
+                </div>
+
+                <!-- OUTLINER TAB -->
+                <div class="tab-content" id="outliner-tab">
+                    <div class="outliner-controls">
+                        <button id="select-all" class="small-btn">Select All</button>
+                        <button id="delete-selected" class="small-btn danger">Delete</button>
+                        <button id="group-selected" class="small-btn">Group</button>
+                    </div>
+                    <div id="outliner-tree" class="outliner-tree"></div>
+                </div>
+            </div>
+
+            <!-- CENTER - 3D VIEWPORT -->
+            <div class="viewport">
+                <canvas id="canvas3d"></canvas>
+                <div class="viewport-overlay">
+                    <div class="viewport-gizmo">
+                        <div class="gizmo-axis gizmo-x">X</div>
+                        <div class="gizmo-axis gizmo-y">Y</div>
+                        <div class="gizmo-axis gizmo-z">Z</div>
+                    </div>
+                    <div class="viewport-controls">
+                        <span>🖱️ Left: Rotate | Right: Pan | Scroll: Zoom | Middle: Focus</span>
+                    </div>
+                    <div class="viewport-modes">
+                        <button class="view-mode" data-view="persp">Persp</button>
+                        <button class="view-mode" data-view="front">Front</button>
+                        <button class="view-mode" data-view="top">Top</button>
+                        <button class="view-mode" data-view="side">Side</button>
+                        <button class="view-mode" data-view="wire">Wireframe</button>
+                        <button class="view-mode" data-view="render">Render View</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR - PROPERTIES -->
+            <div class="sidebar right">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="material">🎨 Material</button>
+                    <button class="tab-btn" data-tab="physics">⚡ Physics</button>
+                    <button class="tab-btn" data-tab="particles">✨ Particles</button>
+                    <button class="tab-btn" data-tab="render-settings">📷 Render</button>
+                </div>
+
+                <!-- MATERIAL TAB -->
+                <div class="tab-content active" id="material-tab">
+                    <div class="section-title">BASE MATERIAL</div>
+                    <div class="material-group">
+                        <label>Base Color: <input type="color" id="mat-color" value="#888888"></label>
+                        <label>Metallic: <input type="range" id="mat-metal" min="0" max="1" step="0.01" value="0.5"></label>
+                        <label>Roughness: <input type="range" id="mat-rough" min="0" max="1" step="0.01" value="0.4"></label>
+                        <label>Emission: <input type="range" id="mat-emit" min="0" max="2" step="0.01" value="0"></label>
+                        <label>Emission Color: <input type="color" id="mat-emit-color" value="#000000"></label>
+                        <label>Opacity: <input type="range" id="mat-opacity" min="0" max="1" step="0.01" value="1"></label>
+                    </div>
+
+                    <div class="section-title">TEXTURES</div>
+                    <div class="texture-group">
+                        <label>Albedo: <input type="file" id="tex-albedo" accept="image/*"></label>
+                        <label>Normal: <input type="file" id="tex-normal" accept="image/*"></label>
+                        <label>Roughness: <input type="file" id="tex-roughness" accept="image/*"></label>
+                        <label>Metalness: <input type="file" id="tex-metalness" accept="image/*"></label>
+                        <button id="clear-textures" class="small-btn">Clear Textures</button>
+                    </div>
+                </div>
+
+                <!-- PHYSICS TAB -->
+                <div class="tab-content" id="physics-tab">
+                    <div class="section-title">RIGID BODY</div>
+                    <div class="physics-group">
+                        <label>Enable Physics: <input type="checkbox" id="phys-enable"></label>
+                        <label>Mass: <input type="range" id="phys-mass" min="0.1" max="100" step="0.1" value="1"></label>
+                        <label>Friction: <input type="range" id="phys-friction" min="0" max="1" step="0.01" value="0.5"></label>
+                        <label>Restitution: <input type="range" id="phys-restitution" min="0" max="1" step="0.01" value="0.3"></label>
+                        <label>Type: 
+                            <select id="phys-type">
+                                <option value="dynamic">Dynamic</option>
+                                <option value="static">Static</option>
+                                <option value="kinematic">Kinematic</option>
+                            </select>
+                        </label>
+                        <button id="apply-physics" class="action-btn">Apply Physics</button>
+                    </div>
+                </div>
+
+                <!-- PARTICLES TAB -->
+                <div class="tab-content" id="particles-tab">
+                    <div class="section-title">PARTICLE SYSTEM</div>
+                    <div class="particle-group">
+                        <label>Enable: <input type="checkbox" id="part-enable"></label>
+                        <label>Preset:
+                            <select id="part-preset">
+                                <option value="fire">🔥 Fire</option>
+                                <option value="smoke">💨 Smoke</option>
+                                <option value="rain">🌧 Rain</option>
+                                <option value="snow">❄ Snow</option>
+                                <option value="sparks">✨ Sparks</option>
+                                <option value="leaves">🍃 Leaves</option>
+                            </select>
+                        </label>
+                        <label>Count: <input type="range" id="part-count" min="100" max="5000" step="100" value="500"></label>
+                        <label>Speed: <input type="range" id="part-speed" min="0.1" max="5" step="0.1" value="1"></label>
+                        <label>Size: <input type="range" id="part-size" min="0.01" max="0.5" step="0.01" value="0.1"></label>
+                        <label>Gravity: <input type="range" id="part-gravity" min="-5" max="5" step="0.1" value="-1"></label>
+                        <button id="add-particle-system" class="action-btn">Add to Selected</button>
+                    </div>
+                </div>
+
+                <!-- RENDER SETTINGS TAB -->
+                <div class="tab-content" id="render-settings-tab">
+                    <div class="section-title">POST PROCESSING</div>
+                    <div class="render-group">
+                        <label>Exposure: <input type="range" id="render-exposure" min="0.5" max="2" step="0.01" value="1"></label>
+                        <label>Bloom: <input type="range" id="render-bloom" min="0" max="1.5" step="0.01" value="0.3"></label>
+                        <label>Bloom Strength: <input type="range" id="render-bloom-strength" min="0" max="2" step="0.01" value="1"></label>
+                        <label>DOF: <input type="range" id="render-dof" min="0" max="1" step="0.01" value="0"></label>
+                        <label>Ambient Occlusion: <input type="checkbox" id="render-ao" checked></label>
+                        <label>Shadows: <input type="checkbox" id="render-shadows" checked></label>
+                        <label>FXAA: <input type="checkbox" id="render-fxaa" checked></label>
+                    </div>
+
+                    <div class="section-title">BACKGROUND</div>
+                    <div class="bg-group">
+                        <label>Type:
+                            <select id="bg-type">
+                                <option value="color">Solid Color</option>
+                                <option value="gradient">Gradient</option>
+                                <option value="skybox">Skybox</option>
+                                <option value="hdri">HDRI</option>
+                            </select>
+                        </label>
+                        <label>Color: <input type="color" id="bg-color" value="#1a1a2e"></label>
+                        <label>Environment Map: <input type="file" id="bg-hdri" accept="image/*"></label>
+                    </div>
+
+                    <div class="section-title">RENDER OUTPUT</div>
+                    <div class="output-group">
+                        <label>Resolution: 
+                            <select id="render-res">
+                                <option value="1080">1080p</option>
+                                <option value="4k">4K</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </label>
+                        <label>Samples: <input type="range" id="render-samples" min="1" max="64" step="1" value="16"></label>
+                        <button id="render-image" class="action-btn">📸 Render Image</button>
+                        <button id="render-animation" class="action-btn">🎬 Render Animation</button>
+                        <button id="export-project" class="action-btn">💾 Save Project</button>
+                        <button id="import-project" class="action-btn">📂 Load Project</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMELINE - ADVANCED -->
+        <div class="timeline">
+            <div class="timeline-toolbar">
+                <button id="timeline-play" class="timeline-btn">▶</button>
+                <button id="timeline-stop" class="timeline-btn">⏹</button>
+                <button id="timeline-record" class="timeline-btn">●</button>
+                <button id="timeline-loop" class="timeline-btn active">🔄</button>
+                <span class="timeline-time" id="timeline-time">00:00</span>
+                <span class="timeline-frame">Frame: <span id="current-frame">0</span> / <span id="total-frames">120</span></span>
+                <input type="range" id="timeline-slider" min="0" max="120" value="0" style="width: 300px;">
+                <select id="timeline-easing">
+                    <option value="linear">Linear</option>
+                    <option value="easeIn">Ease In</option>
+                    <option value="easeOut">Ease Out</option>
+                    <option value="easeInOut">Ease In/Out</option>
+                    <option value="bounce">Bounce</option>
+                    <option value="elastic">Elastic</option>
+                </select>
+            </div>
+            <div class="timeline-tracks">
+                <canvas id="timeline-canvas" width="100%" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="script.js" type="module"></script>
+</body>
+</html>
